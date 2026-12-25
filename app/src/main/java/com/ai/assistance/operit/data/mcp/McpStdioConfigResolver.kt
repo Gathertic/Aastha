@@ -39,7 +39,7 @@ internal object McpStdioConfigResolver {
         }
     }
 
-    /** True when the path belongs to the directory Operit populates by copying a plugin. */
+    /** True when the path belongs to the directory Aastha populates by copying a plugin. */
     fun isAppManagedRuntimePath(value: String): Boolean {
         if (!isTerminalPath(value)) return false
         val relative = normalizeHomePath(value)
@@ -85,7 +85,7 @@ internal object McpStdioConfigResolver {
     }
 
     /**
-     * True when Operit must copy an Android-side plugin directory into the Linux runtime before
+     * True when Aastha must copy an Android-side plugin directory into the Linux runtime before
      * the command can run. Package runners install their own payload; an explicit `cwd` outside
      * `~/mcp_plugins`, or an external absolute entry path, means the files already exist in the
      * terminal.

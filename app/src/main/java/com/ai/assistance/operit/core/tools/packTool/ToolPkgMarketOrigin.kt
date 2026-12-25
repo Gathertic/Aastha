@@ -13,7 +13,7 @@ internal data class ToolPkgMarketOrigin(
 )
 
 internal object ToolPkgMarketOriginCodec {
-    private const val MARKET = "Operit"
+    private const val MARKET = "Aastha"
     private const val XOR_KEY = 0x5a
     private val json = Json { ignoreUnknownKeys = true }
 

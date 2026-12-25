@@ -387,7 +387,7 @@ class MCPStarter(private val context: Context) {
             statusCallback(StartStatus.InProgress("Starting plugin via bridge..."))
 
             // Honor an explicit cwd from mcpServers; fall back to the app-managed plugin
-            // directory only for configs that Operit installs itself.
+            // directory only for configs that Aastha installs itself.
             val workingDirectory =
                 McpStdioConfigResolver.resolveWorkingDirectory(
                     configuredCwd = serverConfig.cwd,

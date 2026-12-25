@@ -42,7 +42,7 @@ class CodexUsageClient(
                 .header("Authorization", "Bearer $accessToken")
                 .header("ChatGPT-Account-ID", accountId)
                 .header("originator", "operit")
-                .header("User-Agent", "Operit/${BuildConfig.VERSION_NAME}")
+                .header("User-Agent", "Aastha/${BuildConfig.VERSION_NAME}")
                 .header("Accept", "application/json")
                 .header("Cache-Control", "no-cache")
                 .apply {

@@ -60,7 +60,7 @@ private data class OperitVersion(
         fun parse(value: String): OperitVersion {
             val normalized = value.trim()
             val match = VERSION_PATTERN.matchEntire(normalized)
-                ?: throw IllegalArgumentException("Operit version is not supported: '$value'")
+                ?: throw IllegalArgumentException("Aastha version is not supported: '$value'")
             return OperitVersion(
                 major = match.groupValues[1].toInt(),
                 minor = match.groupValues[2].toInt(),
@@ -127,11 +127,11 @@ internal object ToolPkgApiCompatibility {
         val declaredVersion = parseDeclaredApiVersion(apiVersion)
         val supportedVersions = supportedApiVersions(operitVersion)
         require(declaredVersion in supportedVersions) {
-            "ToolPkg API version '$declaredVersion' is not supported by Operit $operitVersion. " +
+            "ToolPkg API version '$declaredVersion' is not supported by Aastha $operitVersion. " +
                 "Supported ToolPkg API versions: ${supportedVersions.joinToString(", ")}. " +
-                "ToolPkg API $API_VERSION_1_0_1 requires Operit " +
+                "ToolPkg API $API_VERSION_1_0_1 requires Aastha " +
                 "$API_VERSION_1_0_1_INTRODUCED_IN_OPERIT or newer, and " +
-                "$API_VERSION_1_1_0 requires Operit " +
+                "$API_VERSION_1_1_0 requires Aastha " +
                 "$API_VERSION_1_1_0_INTRODUCED_IN_OPERIT or newer. " +
                 "ToolPkg API $API_VERSION_1_2_0 requires a build containing the " +
                 "scoped execution and subtask-policy implementation."

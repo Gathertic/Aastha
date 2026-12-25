@@ -2688,7 +2688,7 @@ private constructor(private val context: Context, private val aiToolHandler: AIT
         artifactType: String
     ) {
         marketOrigin?.let { origin ->
-            append("\nSource notice: this is the Operit marketplace $artifactType '")
+            append("\nSource notice: this is the Aastha marketplace $artifactType '")
             append(origin.toolpkgId)
             append("' (version: ")
             append(origin.version)

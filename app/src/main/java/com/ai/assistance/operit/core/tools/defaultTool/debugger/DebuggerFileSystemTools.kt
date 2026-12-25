@@ -61,8 +61,8 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
     }
     
     /**
-     * 判断路径是否为Operit应用的内部存储路径
-     * 仅针对 Operit 应用自身数据目录路径返回true
+     * 判断路径是否为Aastha应用的内部存储路径
+     * 仅针对 Aastha 应用自身数据目录路径返回true
      */
     protected fun isOperitInternalPath(path: String): Boolean {
         return Companion.isOperitInternalPath(path)
@@ -98,7 +98,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         val path = tool.parameters.find { it.name == "path" }?.value ?: ""
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super（AccessibilityFileSystemTools）的高权限方法
+        // 如果是Aastha内部存储路径，使用super（AccessibilityFileSystemTools）的高权限方法
         if (isOperitInternalPath(path)) {
             return super.listFiles(tool)
         }
@@ -410,7 +410,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         val textOnly = tool.parameters.find { it.name == "text_only" }?.value?.toBoolean() ?: false
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.readFileFull(tool)
         }
@@ -530,7 +530,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         val path = tool.parameters.find { it.name == "path" }?.value ?: ""
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.readFile(tool)
         }
@@ -644,7 +644,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         val path = tool.parameters.find { it.name == "path" }?.value ?: ""
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.readFilePart(tool)
         }
@@ -859,7 +859,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         val content = tool.parameters.find { it.name == "content" }?.value ?: ""
         val append = tool.parameters.find { it.name == "append" }?.value?.toBoolean() ?: false
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.writeFile(tool)
         }
@@ -1084,7 +1084,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
 
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.deleteFile(tool)
         }
@@ -1224,7 +1224,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
 
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.fileExists(tool)
         }
@@ -1314,7 +1314,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         PathValidator.validateAndroidPath(sourcePath, tool.name)?.let { return it }
         PathValidator.validateAndroidPath(destPath, tool.name)?.let { return it }
         
-        // 如果源文件或目标文件在Operit内部存储，使用super的高权限方法
+        // 如果源文件或目标文件在Aastha内部存储，使用super的高权限方法
         if (isOperitInternalPath(sourcePath) || isOperitInternalPath(destPath)) {
             return super.moveFile(tool)
         }
@@ -1408,7 +1408,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         PathValidator.validateAndroidPath(sourcePath, tool.name, "source")?.let { return it }
         PathValidator.validateAndroidPath(destPath, tool.name, "destination")?.let { return it }
         
-        // 如果源文件或目标文件在Operit内部存储，使用super的高权限方法
+        // 如果源文件或目标文件在Aastha内部存储，使用super的高权限方法
         if (isOperitInternalPath(sourcePath) || isOperitInternalPath(destPath)) {
             return super.copyFile(tool)
         }
@@ -1564,7 +1564,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
         }
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.makeDirectory(tool)
         }
@@ -1874,7 +1874,7 @@ open class DebuggerFileSystemTools(context: Context) : AccessibilityFileSystemTo
 
         PathValidator.validateAndroidPath(path, tool.name)?.let { return it }
         
-        // 如果是Operit内部存储路径，使用super的高权限方法
+        // 如果是Aastha内部存储路径，使用super的高权限方法
         if (isOperitInternalPath(path)) {
             return super.fileInfo(tool)
         }

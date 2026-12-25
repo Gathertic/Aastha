@@ -1377,7 +1377,7 @@ class MarketStatsApiService {
 
     companion object {
         private const val TAG = "MarketStatsApiService"
-        private const val USER_AGENT = "Operit-Market-V2"
+        private const val USER_AGENT = "Aastha-Market-V2"
         private const val TIMEOUT_SECONDS = 15L
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         private val BASE_URL = "https://api.operit.app".toHttpUrl()

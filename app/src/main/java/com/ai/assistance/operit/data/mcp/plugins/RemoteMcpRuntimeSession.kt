@@ -72,7 +72,7 @@ class RemoteMcpRuntimeSession(
 
             val mcpClient = Client(
                 clientInfo = Implementation(
-                    name = "Operit",
+                    name = "Aastha",
                     version = "mcp-runtime"
                 )
             )

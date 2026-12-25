@@ -975,7 +975,7 @@ class MCPLocalServer private constructor(private val context: Context) {
     /**
      * 检查插件运行目录是否已就绪。
      *
-     * 配置了绝对命令、绝对入口脚本或显式 cwd 的 stdio 服务不依赖 Operit 复制插件目录，
+     * 配置了绝对命令、绝对入口脚本或显式 cwd 的 stdio 服务不依赖 Aastha 复制插件目录，
      * 因此直接视为就绪；否则按既有规则检查 ~/mcp_plugins/<id>。
      * 对于 npx/uvx/uv 类型：目录存在即可，允许为空目录
      * 对于普通本地插件：目录存在且至少包含一个文件

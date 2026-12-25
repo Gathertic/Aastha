@@ -1,6 +1,9 @@
 <h1 align="center">
-  <img src="app/src/main/assets/logo.svg" width="48" height="48" align="absmiddle" alt=""> Operit AI
+  <img src="app/src/main/assets/logo.svg" width="48" height="48" align="absmiddle" alt=""> Aastha
 </h1>
+
+> Aastha is a fork of [Operit](https://github.com/AAswordman/Operit) by AAswordman, rebranded and extended by Rajkumar Yadav. Upstream license and credits are retained below.
+
 
 <div align="center">
   <a href="README.zh-CN.md">中文</a> | <span>English</span>
@@ -24,12 +27,12 @@
 </div>
 
 <div align="center">
-  <img src="docs/assets/readme/operit-ai-banner-en.webp" width="100%" alt="Operit AI - AI Agent platform for Android">
+  <img src="docs/assets/readme/operit-ai-banner-en.webp" width="100%" alt="Aastha - AI Agent platform for Android">
 </div>
 
-## 🚀 Operit 2: Operit's Cross-Platform Successor
+## Upstream: Operit 2
 
-This repository is Operit's Android edition. Operit 2 is a separate second-generation implementation centered on a shared Rust runtime, Flutter clients, and the `operit2` CLI/TUI. It currently includes implementation or build paths for Android, iOS, Windows, macOS, Linux, and Web, with OpenHarmony support under active development. To follow the cross-platform version, visit [Operit 2](https://github.com/AAswordman/Operit2).
+Upstream note: the original project also has a second-generation edition, Operit 2, which is a separate second-generation implementation centered on a shared Rust runtime, Flutter clients, and the `operit2` CLI/TUI. It currently includes implementation or build paths for Android, iOS, Windows, macOS, Linux, and Web, with OpenHarmony support under active development. To follow the cross-platform version, visit [Operit 2](https://github.com/AAswordman/Operit2).
 
 <a href="https://github.com/AAswordman/Operit2">
   <img src="docs/assets/readme/operit2-matrix-cards-en.png" width="100%" alt="Operit 2 cross-platform open-source AI Agent">
@@ -37,7 +40,7 @@ This repository is Operit's Android edition. Operit 2 is a separate second-gener
 
 ## Introduction
 
-**Operit AI** is a source-available AI Agent platform for Android that supports cloud and local models, connecting them to Android system capabilities, terminals, browsers, files, and project workspaces to perform real tasks such as information retrieval, file processing, code development, and device automation through tool calling, workflows, and extensions such as ToolPkg, MCP, and Skills.
+**Aastha** is a source-available AI Agent platform for Android that supports cloud and local models, connecting them to Android system capabilities, terminals, browsers, files, and project workspaces to perform real tasks such as information retrieval, file processing, code development, and device automation through tool calling, workflows, and extensions such as ToolPkg, MCP, and Skills.
 
 ## Highlights
 
@@ -142,7 +145,7 @@ This repository is Operit's Android edition. Operit 2 is a separate second-gener
 - Use local Chinese and English speech recognition or cloud STT interfaces such as OpenAI and Deepgram
 - Use Android system TTS, local ONNX VITS, custom HTTP services, and multiple cloud TTS providers
 - Enable continuous voice conversations, background wake-up, custom wake templates, automatic read-aloud, and music queues
-- Open Operit from a floating window, chat bubble, home-screen widget, or the Android default assistant entry point
+- Open Aastha from a floating window, chat bubble, home-screen widget, or the Android default assistant entry point
 - Use virtual avatars in DragonBones, WebP, MP4, MMD, glTF/GLB, and FBX formats
 - Customize themes, fonts, chat bubbles, backgrounds, toolbars, Markdown rendering, and layouts
 - Choose Chinese, English, Korean, Spanish, Malay, Indonesian, Brazilian Portuguese, or Romanian, or follow the system language
@@ -157,13 +160,13 @@ This repository is Operit's Android edition. Operit 2 is a separate second-gener
 | **System Requirements** | Android 8.0 (API 26) or newer; ARM64 (`arm64-v8a`) devices only |
 | **Resource Usage** | Memory and storage usage depend on the terminal environment, installed tool packages, and local models; reserve space according to each model's documentation |
 | **Download** | Get the latest APK from the [Releases page](https://github.com/AAswordman/Operit/releases) |
-| **User Guide** | Visit the [Operit website](https://operit.app/) for tutorials and examples |
+| **User Guide** | Visit the [upstream website](https://operit.app/) for tutorials and examples |
 
-> **Security notice:** Only download installation packages from the official [Releases page](https://github.com/AAswordman/Operit/releases) or the [Operit website](https://operit.app/). Packages from unknown sources may be modified and may put your data or device at risk.
+> **Security notice:** Only download installation packages from the official [Releases page](https://github.com/AAswordman/Operit/releases) or the [upstream website](https://operit.app/). Packages from unknown sources may be modified and may put your data or device at risk.
 
-Installation: Download the APK → Install and launch → Follow the setup flow to configure models and permissions → Start using Operit
+Installation: Download the APK → Install and launch → Follow the setup flow to configure models and permissions → Start using Aastha
 
-> **Data and network boundaries:** Chats, characters, memories, and model configurations are stored locally by the app. Cloud-model requests are sent from your device to the provider endpoint you configure; Operit does not host chat inference. Marketplace, MCP, Skill, speech, and drawing features may connect to third-party services. Web Chat/HTTP API are disabled by default; review network exposure and bearer-token settings before enabling them, and use Android intent/broadcast integrations only with trusted apps.
+> **Data and network boundaries:** Chats, characters, memories, and model configurations are stored locally by the app. Cloud-model requests are sent from your device to the provider endpoint you configure; Aastha does not host chat inference. Marketplace, MCP, Skill, speech, and drawing features may connect to third-party services. Web Chat/HTTP API are disabled by default; review network exposure and bearer-token settings before enabling them, and use Android intent/broadcast integrations only with trusted apps.
 
 ## Project Evolution
 
@@ -204,7 +207,7 @@ See the [Releases page](https://github.com/AAswordman/Operit/releases) for compl
 
 ## Contributing
 
-Contributions to Operit's scripts, extensions, documentation, and core features are welcome.
+Contributions to Aastha's scripts, extensions, documentation, and core features are welcome.
 
 - [Contribution Guide](docs/doc-src/dev-core/CONTRIBUTING.md)
 - [Build Guide](docs/doc-src/dev-core/BUILDING.md)
@@ -216,16 +219,16 @@ Contributions to Operit's scripts, extensions, documentation, and core features 
 ### Contributors
 
 <a href="https://github.com/AAswordman/Operit/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AAswordman/Operit" alt="Operit Contributors">
+  <img src="https://contrib.rocks/image?repo=AAswordman/Operit" alt="Aastha Contributors">
 </a>
 
 ## Acknowledgements
 
-Thanks to [ChainReactors](https://chainreactors.ai) for providing free security testing support through its Open Source Guardian program and CYBER platform, which helped us review the security of the Operit marketplace and website.
+Thanks to [ChainReactors](https://chainreactors.ai) for providing free security testing support through its Open Source Guardian program and CYBER platform, which helped us review the security of the Aastha marketplace and website.
 
 ## Support Development
 
-If Operit is useful to you, you can voluntarily support ongoing development and basic project operations:
+If Aastha is useful to you, you can voluntarily support ongoing development and basic project operations:
 
 - International support: [Patreon](https://www.patreon.com/c/aaswordsman)
 - Mainland China: [Afdian](https://afdian.com/a/aaswordsman)
@@ -255,5 +258,5 @@ Earlier releases retain their original terms. See the respective licenses and pa
 ---
 
 <div align="center">
-  <sub>Made with ❤️ by the Operit Team</sub>
+  <sub>Aastha, forked from Operit with ❤️</sub>
 </div>

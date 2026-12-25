@@ -7,7 +7,7 @@ import java.io.Writer
 import java.time.format.DateTimeFormatter
 
 /**
- * Versioned CSV representation for Operit chat history exports.
+ * Versioned CSV representation for Aastha chat history exports.
  *
  * A chat is represented by one chat row, followed by its message rows and optional variant rows.
  */

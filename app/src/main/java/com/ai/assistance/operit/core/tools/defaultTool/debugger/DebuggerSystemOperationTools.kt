@@ -149,7 +149,7 @@ open class DebuggerSystemOperationTools(context: Context) :
         if (DebuggerFileSystemTools.isOperitInternalPath(apkPath)) {
             AppLogger.d(
                 TAG,
-                "installApp detected Operit internal path, delegating to AccessibilitySystemOperationTools"
+                "installApp detected Aastha internal path, delegating to AccessibilitySystemOperationTools"
             )
             return super.installApp(tool)
         }

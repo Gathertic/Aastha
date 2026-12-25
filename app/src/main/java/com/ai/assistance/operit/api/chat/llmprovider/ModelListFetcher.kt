@@ -281,7 +281,7 @@ object ModelListFetcher {
                             if (apiKey.isNotBlank()) {
                                 requestBuilder.addHeader("Authorization", "Bearer $apiKey")
                             }
-                            requestBuilder.addHeader("User-Agent", "Operit/${BuildConfig.VERSION_NAME}")
+                            requestBuilder.addHeader("User-Agent", "Aastha/${BuildConfig.VERSION_NAME}")
                         }
                         else -> {
                             if (apiKey.isNotBlank()) {
@@ -594,7 +594,7 @@ object ModelListFetcher {
             try {
                 val modelsDir = File(
                     Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                    "Operit/models/mnn"
+                    "Aastha/models/mnn"
                 )
                 
                 AppLogger.d(TAG, "读取MNN模型目录: ${modelsDir.absolutePath}")
@@ -642,7 +642,7 @@ object ModelListFetcher {
             try {
                 val modelsDir = File(
                     Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                    "Operit/models/llama"
+                    "Aastha/models/llama"
                 )
 
                 AppLogger.d(TAG, "读取llama.cpp模型目录: ${modelsDir.absolutePath}")

@@ -57,7 +57,7 @@ class CodexProvider(
             ?: throw IllegalStateException("Codex account ID is unavailable")
         builder.header("ChatGPT-Account-ID", accountId)
         builder.header("originator", "operit")
-        builder.header("User-Agent", "Operit/${BuildConfig.VERSION_NAME}")
+        builder.header("User-Agent", "Aastha/${BuildConfig.VERSION_NAME}")
         builder.header("session-id", UUID.randomUUID().toString())
         authManager.currentResidency()?.let { residency ->
             builder.header("x-openai-internal-codex-residency", residency)
@@ -242,7 +242,7 @@ object CodexModelListFetcher {
             val request = Request.Builder()
                 .url(CodexOAuthProtocol.MODEL_CATALOG_ENDPOINT)
                 .get()
-                .header("User-Agent", "Operit/${BuildConfig.VERSION_NAME}")
+                .header("User-Agent", "Aastha/${BuildConfig.VERSION_NAME}")
                 .header("Accept", "application/json")
                 .build()
             val responseBody = withContext(Dispatchers.IO) {

@@ -19,7 +19,7 @@ import okhttp3.RequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Routes OpenCode Zen/Go models to the protocol-specific provider already used by Operit. */
+/** Routes OpenCode Zen/Go models to the protocol-specific provider already used by Aastha. */
 class OpenCodeProvider private constructor(
     private val delegate: AIService,
     private val baseEndpoint: String,
@@ -102,7 +102,7 @@ class OpenCodeProvider private constructor(
             val routedHeaders = customHeaders.toMutableMap().apply {
                 // Go requires an agent-owned user agent and a stable session header so its
                 // gateway can identify the client and keep prompt-cache routing stable.
-                put("User-Agent", "Operit/${BuildConfig.VERSION_NAME}")
+                put("User-Agent", "Aastha/${BuildConfig.VERSION_NAME}")
                 if (OpenCodeRouting.isGo(config.apiEndpoint)) {
                     put("x-opencode-session", "operit-${config.id}")
                 }
@@ -228,7 +228,7 @@ internal class OpenCodeChatProvider(
     enableToolCall = enableToolCall
 ) {
     // OpenCode 的 OpenAI Chat 路由会向后端透传 DeepSeek 风格 thinking 输出
-    // （即使 Operit 未显式开启 thinking，OpenCode 也可能按模型能力自行开启）。
+    // （即使 Aastha 未显式开启 thinking，OpenCode 也可能按模型能力自行开启）。
     // 该协议要求历史 assistant 消息必须原样回传 reasoning_content，否则
     // 在模型完成工具调用后的下一轮请求会返回 400：
     //   "The reasoning_content in the thinking mode must be passed back to the API."

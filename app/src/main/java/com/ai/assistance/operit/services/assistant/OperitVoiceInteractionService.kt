@@ -6,9 +6,9 @@ import android.service.voice.VoiceInteractionService
 import com.ai.assistance.operit.util.AppLogger
 
 /**
- * Operit 语音交互服务
+ * Aastha 语音交互服务
  * 
- * 这是让 Operit 能够被 Android 系统识别为数字助理应用的核心服务。
+ * 这是让 Aastha 能够被 Android 系统识别为数字助理应用的核心服务。
  * 当用户长按 Home 键或触发其他助手调用方式时，系统会启动这个服务。
  */
 class OperitVoiceInteractionService : VoiceInteractionService() {

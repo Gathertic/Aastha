@@ -39,23 +39,68 @@ object LocaleUtils {
      */
     data class Language(val code: String, val displayName: String, val nativeName: String)
 
-    private val supportedLanguages =
+    // Aastha: Indian languages pinned first, then English/Korean/Japanese/Chinese,
+    // then every other world language A-Z (searchable in Settings).
+    private val pinnedLanguages =
             listOf(
-                    Language(LanguageCodes.AUTO, "Follow system", "跟随系统"),
-                    Language(LanguageCodes.CHINESE, "Chinese", "中文"),
+                    Language("hi", "Hindi", "हिन्दी"),
+                    Language("bho", "Bhojpuri", "भोजपुरी"),
+                    Language("bn", "Bengali", "বাংলা"),
+                    Language("mr", "Marathi", "मराठी"),
+                    Language("ta", "Tamil", "தமிழ்"),
+                    Language("te", "Telugu", "తెలుగు"),
+                    Language("kn", "Kannada", "ಕನ್ನಡ"),
+                    Language("ml", "Malayalam", "മലയാളം"),
+                    Language("gu", "Gujarati", "ગુજરાતી"),
+                    Language("pa", "Punjabi", "ਪੰਜਾਬੀ"),
+                    Language("or", "Odia", "ଓଡ଼ିଆ"),
+                    Language("as", "Assamese", "অসমীয়া"),
+                    Language("ur", "Urdu", "اردو"),
+                    Language("mai", "Maithili", "मैथिली"),
+                    Language("raj", "Rajasthani", "राजस्थानी"),
+                    Language("hne", "Chhattisgarhi", "छत्तीसगढ़ी"),
+                    Language("bgc", "Haryanvi", "हरियाणवी"),
+                    Language("awa", "Awadhi", "अवधी"),
+                    Language("mag", "Magahi", "मगही"),
+                    Language("doi", "Dogri", "डोगरी"),
+                    Language("kok", "Konkani", "कोंकणी"),
+                    Language("sa", "Sanskrit", "संस्कृतम्"),
+                    Language("sd", "Sindhi", "سنڌي"),
+                    Language("ks", "Kashmiri", "کٔشیر"),
+                    Language("ne", "Nepali", "नेपाली"),
                     Language(LanguageCodes.ENGLISH, "English", "English"),
-                    Language(LanguageCodes.JAPANESE, "Japanese", "日本語"),
                     Language(LanguageCodes.KOREAN, "Korean", "한국어"),
+                    Language(LanguageCodes.JAPANESE, "Japanese", "日本語"),
+                    Language(LanguageCodes.CHINESE, "Chinese", "中文"),
                     Language(LanguageCodes.SPANISH, "Spanish", "Español"),
                     Language(LanguageCodes.MALAY, "Malay", "Bahasa Melayu"),
                     Language(LanguageCodes.INDONESIAN, "Indonesian", "Bahasa Indonesia"),
-                    Language(
-                            LanguageCodes.PORTUGUESE_BRAZIL,
-                            "Portuguese (Brazil)",
-                            "Português (Brasil)"
-                    ),
+                    Language(LanguageCodes.PORTUGUESE_BRAZIL, "Portuguese (Brazil)", "Português (Brasil)"),
                     Language(LanguageCodes.ROMANIAN, "Romanian", "Română")
             )
+
+    private val supportedLanguages: List<Language> by lazy {
+        val pinnedCodes = pinnedLanguages.map { it.code }.toSet()
+        val world =
+                Locale.getAvailableLocales()
+                        .map { it.language }
+                        .filter { it.isNotBlank() && it.length in 2..3 && it !in pinnedCodes }
+                        .distinct()
+                        .map { code ->
+                            val locale = Locale.forLanguageTag(code)
+                            Language(
+                                    code,
+                                    locale.getDisplayLanguage(Locale.ENGLISH)
+                                            .replaceFirstChar { it.titlecase(Locale.ENGLISH) },
+                                    locale.getDisplayLanguage(locale)
+                                            .replaceFirstChar { it.titlecase(locale) }
+                            )
+                        }
+                        .filter { it.displayName.isNotBlank() }
+                        .sortedBy { it.displayName.lowercase(Locale.ROOT) }
+        listOf(Language(LanguageCodes.AUTO, "Follow system", "Follow system")) +
+                pinnedLanguages + world
+    }
 
     private val supportedLanguageCodes =
             supportedLanguages.map { it.code }.filter { it != LanguageCodes.AUTO }.toSet()
@@ -95,18 +140,19 @@ object LocaleUtils {
      * 日本語で未翻訳の項目は英語リソースを使用し、中国語の既定リソースを表示しない。
      */
     fun createCompatLocaleList(locale: Locale): LocaleListCompat {
-        return if (locale.language.equals(LanguageCodes.JAPANESE, ignoreCase = true)) {
-            LocaleListCompat.forLanguageTags("${locale.toLanguageTag()},${LanguageCodes.ENGLISH}")
-        } else {
+        // Untranslated UI falls back to English (default resources), never Chinese.
+        return if (locale.language.equals(LanguageCodes.ENGLISH, ignoreCase = true)) {
             LocaleListCompat.create(locale)
+        } else {
+            LocaleListCompat.forLanguageTags("${locale.toLanguageTag()},${LanguageCodes.ENGLISH}")
         }
     }
 
     fun createPlatformLocaleList(locale: Locale): LocaleList {
-        return if (locale.language.equals(LanguageCodes.JAPANESE, ignoreCase = true)) {
-            LocaleList(locale, Locale.ENGLISH)
-        } else {
+        return if (locale.language.equals(LanguageCodes.ENGLISH, ignoreCase = true)) {
             LocaleList(locale)
+        } else {
+            LocaleList(locale, Locale.ENGLISH)
         }
     }
 
@@ -115,6 +161,14 @@ object LocaleUtils {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             LocaleList.setDefault(createPlatformLocaleList(locale))
         }
+    }
+
+    /** English display name of the selected language, for AI chat/voice prompts. */
+    fun getSelectedLanguageDisplayName(context: Context): String {
+        val code = getCurrentLanguage(context)
+        return supportedLanguages.firstOrNull { it.code == code }?.displayName
+                ?: Locale.forLanguageTag(code).getDisplayLanguage(Locale.ENGLISH)
+                        .ifBlank { "English" }
     }
 
     /** 中国語専用コンテンツを選ぶ必要がある場合だけtrueを返す。 */

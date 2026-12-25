@@ -211,7 +211,7 @@ suspend fun saveShareImageToGallery(context: android.content.Context, uri: Uri):
                 val contentValues = ContentValues().apply {
                     put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
                     put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Operit")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Aastha")
                 }
                 val targetUri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
                     ?: return@withContext false
@@ -223,7 +223,7 @@ suspend fun saveShareImageToGallery(context: android.content.Context, uri: Uri):
                 true
             } else {
                 val picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
-                val outputDir = File(picturesDir, "Operit").apply { mkdirs() }
+                val outputDir = File(picturesDir, "Aastha").apply { mkdirs() }
                 val outputFile = File(outputDir, fileName)
                 context.contentResolver.openInputStream(uri)?.use { input ->
                     outputFile.outputStream().use { output -> input.copyTo(output) }

@@ -496,7 +496,7 @@ fun AboutScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    // 年度报告的开发测试入口：连点顶部的 Operit 图标进入，用于解锁之前验收。
+    // 年度报告的开发测试入口：连点顶部的 Aastha 图标进入，用于解锁之前验收。
     val reportDevEntry = rememberAnnualReportDevEntry()
 
     val preferences = remember { UserPreferencesManager.getInstance(context) }

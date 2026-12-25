@@ -190,7 +190,7 @@ fun ChatBackupSettingsScreen() {
     var showModelConfigExportWarning by remember { mutableStateOf(false) }
     var exportedModelConfigPath by remember { mutableStateOf("") }
 
-    // Operit 目录备份文件统计
+    // Aastha 目录备份文件统计
     var chatBackupFileCount by remember { mutableStateOf(0) }
     var characterCardBackupFileCount by remember { mutableStateOf(0) }
     var memoryBackupFileCount by remember { mutableStateOf(0) }
@@ -271,7 +271,7 @@ fun ChatBackupSettingsScreen() {
         }
     }
 
-    // 扫描 Operit 目录中的备份文件
+    // 扫描 Aastha 目录中的备份文件
     LaunchedEffect(Unit) {
         scope.launch {
             isScanning = true

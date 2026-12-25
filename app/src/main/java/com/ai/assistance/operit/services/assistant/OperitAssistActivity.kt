@@ -9,7 +9,7 @@ import com.ai.assistance.operit.ui.floating.FloatingMode
 import com.ai.assistance.operit.util.AppLogger
 
 /**
- * Receives system ASSIST intents and forwards them to Operit's voice assistant entry.
+ * Receives system ASSIST intents and forwards them to Aastha's voice assistant entry.
  */
 class OperitAssistActivity : Activity() {
 

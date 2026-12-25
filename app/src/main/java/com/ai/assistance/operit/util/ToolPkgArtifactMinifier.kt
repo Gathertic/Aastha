@@ -181,7 +181,7 @@ object ToolPkgArtifactMinifier {
                                 normalizedName == mainEntryName -> {
                                     val mainOrigin =
                                         ToolPkgMarketOrigin(
-                                            market = "Operit",
+                                            market = "Aastha",
                                             toolpkgId = manifestPreview.manifest.toolpkgId,
                                             version = manifestPreview.manifest.version,
                                             author = marketOrigin.author

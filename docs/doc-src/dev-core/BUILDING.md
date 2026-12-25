@@ -1,4 +1,4 @@
-# **Android 项目 Operit 编译指南（Linux/Ubuntu）**
+# **Android 项目 Aastha 编译指南（Linux/Ubuntu）**
 
 本指南详细介绍了在 Linux 环境下（推荐 Ubuntu/Debian）编译 Android 项目 **Operit** 所需的全部环境配置和步骤。
 

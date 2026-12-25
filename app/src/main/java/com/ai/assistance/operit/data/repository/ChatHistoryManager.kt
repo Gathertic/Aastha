@@ -205,7 +205,7 @@ class ChatHistoryManager private constructor(private val context: Context) {
         file: File,
         chatHistories: List<ChatHistory>,
     ) {
-        AppLogger.d(TAG, "开始流式导出 Operit 聊天记录，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
+        AppLogger.d(TAG, "开始流式导出 Aastha 聊天记录，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
         BufferedWriter(
             OutputStreamWriter(FileOutputStream(file), StandardCharsets.UTF_8),
         ).use { writer ->
@@ -240,14 +240,14 @@ class ChatHistoryManager private constructor(private val context: Context) {
             writer.append("  ]\n")
             writer.append("}\n")
         }
-        AppLogger.d(TAG, "流式导出 Operit 聊天记录完成，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
+        AppLogger.d(TAG, "流式导出 Aastha 聊天记录完成，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
     }
 
     private suspend fun exportOperitArchiveCsvStream(
         file: File,
         chatHistories: List<ChatHistory>,
     ) {
-        AppLogger.d(TAG, "开始导出 Operit CSV 聊天记录，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
+        AppLogger.d(TAG, "开始导出 Aastha CSV 聊天记录，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
         BufferedWriter(
             OutputStreamWriter(FileOutputStream(file), StandardCharsets.UTF_8),
         ).use { writer ->
@@ -280,7 +280,7 @@ class ChatHistoryManager private constructor(private val context: Context) {
                 }
             }
         }
-        AppLogger.d(TAG, "CSV 导出 Operit 聊天记录完成，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
+        AppLogger.d(TAG, "CSV 导出 Aastha 聊天记录完成，共 ${chatHistories.size} 个会话，目标=${file.absolutePath}")
     }
 
     private fun <T> decodeStreamElement(
@@ -367,7 +367,7 @@ class ChatHistoryManager private constructor(private val context: Context) {
                 }
 
                 JsonToken.BEGIN_OBJECT -> {
-                    AppLogger.d(TAG, "检测到 Operit 归档对象，开始流式导入")
+                    AppLogger.d(TAG, "检测到 Aastha 归档对象，开始流式导入")
                     reader.beginObject()
                     while (reader.hasNext()) {
                         when (reader.nextName()) {
@@ -2216,7 +2216,7 @@ class ChatHistoryManager private constructor(private val context: Context) {
                             context.contentResolver.openInputStream(uri)
                                 ?: return@withContext ChatImportResult(0, 0, 0)
                         inputStream.use { stream ->
-                            AppLogger.d(TAG, "开始流式导入 Operit JSON: uri=$uri")
+                            AppLogger.d(TAG, "开始流式导入 Aastha JSON: uri=$uri")
                             return@withContext importOperitChatHistoriesStream(stream, existingIds)
                         }
                     } else {

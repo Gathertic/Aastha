@@ -13,7 +13,7 @@ import com.ai.assistance.operit.services.FloatingChatService
 import com.ai.assistance.operit.ui.floating.FloatingMode
 
 /**
- * Operit 语音交互会话服务
+ * Aastha 语音交互会话服务
  * 
  * 当用户触发助手时（如长按 Home 键），系统会创建这个服务的会话实例。
  * 我们在这里启动悬浮窗来提供 AI 助手功能。
@@ -30,7 +30,7 @@ class OperitVoiceInteractionSessionService : VoiceInteractionSessionService() {
     }
     
     /**
-     * Operit 的语音交互会话实现
+     * Aastha 的语音交互会话实现
      */
     private class OperitVoiceInteractionSession(context: Context) : VoiceInteractionSession(context) {
         

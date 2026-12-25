@@ -28,6 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -63,6 +64,16 @@ fun LanguageSettingsScreen(
     var currentLanguage by remember { mutableStateOf(LocaleUtils.getCurrentLanguage(context)) }
     val supportedLanguages = remember { LocaleUtils.getSupportedLanguages() }
     var isChangingLanguage by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+    val visibleLanguages = remember(searchQuery, supportedLanguages) {
+        val q = searchQuery.trim().lowercase(Locale.ROOT)
+        if (q.isEmpty()) supportedLanguages
+        else supportedLanguages.filter {
+            it.displayName.lowercase(Locale.ROOT).contains(q) ||
+                    it.nativeName.lowercase(Locale.ROOT).contains(q) ||
+                    it.code.lowercase(Locale.ROOT).contains(q)
+        }
+    }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(key1 = true) {
@@ -82,6 +93,14 @@ fun LanguageSettingsScreen(
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                label = { Text(stringResource(R.string.search_language_hint)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+            )
+
             if (isChangingLanguage) {
                 // 显示语言切换中的进度指示器
                 Column(
@@ -97,8 +116,8 @@ fun LanguageSettingsScreen(
                     )
                 }
             } else {
-                LazyColumn {
-                    items(supportedLanguages) { language ->
+                LazyColumn(modifier = Modifier.weight(1f, fill = false)) {
+                    items(visibleLanguages) { language ->
                         LanguageItem(
                             language = language,
                             isSelected = language.code == currentLanguage,

@@ -30,7 +30,7 @@ fun isAnnualReportDark(): Boolean = MaterialTheme.colorScheme.background.luminan
  * 就直接全屏打开年度报告，同时给一次长按触感。
  *
  * 它不看 [AnnualReportEdition.UNLOCK_AT]，用来在侧边栏入口解锁之前验收和排查。所有构建都带这个入口。
- * 挂载点是关于页顶部的 Operit 图标。
+ * 挂载点是关于页顶部的 Aastha 图标。
  */
 class AnnualReportDevEntry internal constructor(private val onEnter: () -> Unit) {
     private var count = 0

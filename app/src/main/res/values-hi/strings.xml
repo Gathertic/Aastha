@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">आस्था</string>
+    <string name="plugin_app_name">आस्था</string>
+    <string name="select_language">भाषा चुनें</string>
+    <string name="language_info">नई भाषा लागू करने के लिए ऐप अपने आप फिर से शुरू होगा</string>
+    <string name="language_changing">भाषा बदली जा रही है...</string>
+    <string name="language_changed">भाषा बदल गई, ऐप फिर से शुरू हो रहा है</string>
+    <string name="search_language_hint">भाषा खोजें</string>
+    <string name="voice_wakeup_phrase_supporting">उदाहरण: Hey Aastha</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="confirm">पक्का करें</string>
+    <string name="ok">ठीक है</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="search">खोजें</string>
+    <string name="back">वापस</string>
+    <string name="new_chat">नई चैट</string>
+    <string name="send">भेजें</string>
+    <string name="loading">लोड हो रहा है...</string>
+    <string name="about">बारे में</string>
+    <string name="model">मॉडल</string>
+    <string name="close">बंद करें</string>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+    <string name="done">हो गया</string>
+    <string name="edit">बदलें</string>
+    <string name="copy">कॉपी</string>
+    <string name="share">साझा करें</string>
+    <string name="download">डाउनलोड</string>
+    <string name="logout">लॉगआउट</string>
+    <string name="files">फ़ाइलें</string>
+    <string name="memory">याद</string>
+    <string name="character">चरित्र</string>
+    <string name="wake_word_default">Hey Aastha</string>
+    <string name="wake_word_response">मैं यहाँ हूँ</string>
+</resources>
